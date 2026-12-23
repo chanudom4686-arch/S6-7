@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Lab 6–7 Preview | Group 3 Sec 712 (v8.9 Interactive Web)</title>
+<title>Lab 6–7 Preview | Group 3 Sec 712 (v8.10 Interactive Web)</title>
 <style>
   :root {
     --dark-outer: #091322;
@@ -2346,6 +2346,163 @@
     color: #CCFBF1;
   }
   .nd-handoff .nd-sec-label { color: #5EEAD4; }
+  .nd-head-actions { display: flex; align-items: center; gap: 8px; }
+  .nd-mobile-slides-btn { display: none; }
+  .nd-slide-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 14px;
+    background: #132544;
+    border-bottom: 1px solid #2B4570;
+    flex-shrink: 0;
+  }
+  .nd-slide-nav.hidden { display: none; }
+  .nd-nav-btn {
+    border: 1px solid #2B4570;
+    background: #182C4D;
+    color: #E2E8F0;
+    border-radius: 8px;
+    width: 32px;
+    height: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .nd-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .nd-slide-pills {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+    justify-content: center;
+    flex-wrap: nowrap;
+  }
+  .nd-slide-pill {
+    border: 1px solid #2B4570;
+    background: #0F1E36;
+    color: #94A3B8;
+    border-radius: 7px;
+    min-width: 28px;
+    height: 30px;
+    padding: 0 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .nd-slide-pill.active {
+    background: var(--teal);
+    color: #0B172B;
+    border-color: var(--teal);
+  }
+  .nd-qa-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .nd-qa-chip {
+    border: 1px solid #2B4570;
+    background: #152846;
+    color: #CBD5E1;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .nd-qa-chip.active {
+    background: var(--teal);
+    color: #0B172B;
+    border-color: var(--teal);
+  }
+  .nd-qa-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+  }
+  .nd-qa-cat {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    color: #7DD3FC;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .nd-qa-hot {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.18);
+    color: #FCD34D;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+  }
+  .nd-qa-detail {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.25);
+    color: #94A3B8;
+    font-size: 12.2px;
+    line-height: 1.5;
+  }
+  @media (max-width: 640px) {
+    body:not(.mobile-show-slides) #viewport,
+    body:not(.mobile-show-slides) #dock,
+    body:not(.mobile-show-slides) #notes-backdrop {
+      display: none !important;
+    }
+    body:not(.mobile-show-slides) #notes-drawer {
+      position: fixed;
+      inset: 0;
+      right: 0 !important;
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 100dvh;
+      border-left: none;
+      box-shadow: none;
+      transition: none;
+    }
+    body:not(.mobile-show-slides) #nd-close {
+      display: none;
+    }
+    body:not(.mobile-show-slides) .nd-mobile-slides-btn {
+      display: inline-flex;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+    body:not(.mobile-show-slides) .nd-head {
+      padding: max(12px, env(safe-area-inset-top)) 16px 11px;
+    }
+    body:not(.mobile-show-slides) .nd-head h3 {
+      font-size: 15px;
+    }
+    body:not(.mobile-show-slides) .nd-tabs {
+      padding: 6px 14px 0;
+    }
+    body:not(.mobile-show-slides) .nd-tab {
+      flex: 1;
+      text-align: center;
+      padding: 9px 6px;
+      font-size: 13px;
+    }
+    body:not(.mobile-show-slides) .nd-body {
+      padding: 14px 14px max(24px, env(safe-area-inset-bottom));
+      -webkit-overflow-scrolling: touch;
+    }
+    body:not(.mobile-show-slides) .nd-tip {
+      display: none;
+    }
+  }
   .nd-qa-q {
     color: var(--gold-light);
     font-weight: 700;
@@ -3446,11 +3603,19 @@
 <aside id="notes-drawer" aria-label="โพยพูดและคำถามเก็ง">
   <div class="nd-head">
     <h3 id="nd-title">โพยพูด — สไลด์ 1 / 7</h3>
-    <button class="ctrl-btn dark" id="nd-close" type="button">ปิด (Esc)</button>
+    <div class="nd-head-actions">
+      <button class="ctrl-btn dark nd-mobile-slides-btn" id="nd-toggle-slides" type="button">ดูสไลด์</button>
+      <button class="ctrl-btn dark" id="nd-close" type="button">ปิด (Esc)</button>
+    </div>
   </div>
   <div class="nd-tabs">
     <button class="nd-tab active" data-tab="script" type="button">บทพูดหน้านี้</button>
-    <button class="nd-tab" data-tab="qa" type="button">คำถามเก็ง Q&amp;A (6 ข้อ)</button>
+    <button class="nd-tab" data-tab="qa" type="button">คำถามเก็ง Q&amp;A (18 ข้อ)</button>
+  </div>
+  <div class="nd-slide-nav" id="nd-slide-nav" aria-label="เลือกสไลด์">
+    <button class="nd-nav-btn" id="nd-prev" type="button" title="สไลด์ก่อนหน้า">◀</button>
+    <div class="nd-slide-pills" id="nd-slide-pills"></div>
+    <button class="nd-nav-btn" id="nd-next" type="button" title="สไลด์ถัดไป">▶</button>
   </div>
   <div class="nd-body" id="nd-body"></div>
   <div class="nd-tip">คีย์ลัด: ← / → เปลี่ยนหน้า &nbsp;•&nbsp; 1–7 กระโดดหน้า &nbsp;•&nbsp; F เต็มจอ &nbsp;•&nbsp; N เปิด/ปิดโพย</div>
@@ -3570,30 +3735,126 @@
     }
   };
 
+  const QA_CATS = [
+    { key: "all", label: "ทั้งหมด" },
+    { key: "theory", label: "ทฤษฎี Lab 6" },
+    { key: "lab", label: "หน้างาน & QC" },
+    { key: "classify", label: "กับดัก Lab 7" },
+    { key: "eng", label: "งานวิศวะจริง" }
+  ];
+
   const QA_LIST = [
+    // --- หมวด 1: ทฤษฎี Lab 6 & การอ่านกราฟ (5 ข้อ) ---
     {
-      q: "Q1: ทำไมต้องใช้แปรงขนอ่อนกับตะแกรงเบอร์ 100 และ 200?",
-      a: "ตาข่ายเบอร์ละเอียดบางมาก (เบอร์ 200 = 0.075 มม.) ถ้าขัดแรงหรือใช้แปรงแข็ง ช่องเปิดจะยืด บิด หรือขาด ทำให้ % Finer เพี้ยนครับ"
+      cat: "theory", hot: true,
+      q: "Q1: \"เบอร์ตะแกรง\" เช่น No. 4 หรือ No. 200 ตัวเลขนี้หมายถึงอะไร?",
+      a: "หมายถึงจำนวนช่องเปิดต่อความยาว 1 นิ้วครับ ไม่ใช่ขนาดรูเป็น มม.",
+      detail: "ยิ่งเลขมาก ช่องเปิดยิ่งถี่และเล็ก เช่น No. 4 = 4 ช่อง/นิ้ว (4.75 มม.) ส่วน No. 200 = 200 ช่อง/นิ้ว (0.075 มม.)"
     },
     {
-      q: "Q2: ทำไมใส่ 3/8\" และ No. 20 แต่ถอด No. 60 ออก?",
-      a: "เครื่องเขย่ารับได้ 7 ชั้น เลยใส่ 3/8\" บนสุดเป็นจุด 100% ผ่าน คงเบอร์บังคับครบ (No. 4, 10, 40, 200) และเก็บ No. 20 ช่วยเกลี่ยโค้งทรายกลางครับ"
+      cat: "theory", hot: true,
+      q: "Q2: ทำไมไม่ใช้ตะแกรงเล็กกว่าเบอร์ 200 แต่ต้องใช้ Hydrometer แทน?",
+      a: "เพราะลวดตาข่ายจะบางจนขาดหรือตันง่าย และดินเหนียวมีแรงยึดเกาะระหว่างผิวจับตัวเป็นก้อนร่อนไม่ผ่านครับ",
+      detail: "จึงต้องกระจายอนุภาคในน้ำแล้วคำนวณขนาดจากความเร็วการตกตะกอนตามกฎของ Stokes (ASTM D7928)"
     },
     {
-      q: "Q3: ถ้าทรายมีฝุ่นดินเหนียวเกาะเม็ดจะแก้ยังไง?",
-      a: "ล้างผ่านเบอร์ 200 (Wet Sieving) ก่อนครับ อบส่วนค้างที่ 110±5 °C ชั่งเทียบก่อนล้าง แล้วเอามวลที่หายไปรวมคิด % Finer ครับ"
+      cat: "theory", hot: true,
+      q: "Q3: ทำไมกราฟขนาดเม็ดดินต้องใช้แกนนอนแบบลอการิทึม (Semi-log)?",
+      a: "เพราะขนาดเม็ดดินกว้างเกือบแสนเท่า (จาก 75 มม. ลงไปถึง ~0.001 มม.) ครับ",
+      detail: "ถ้าใช้สเกลปกติ (Arithmetic) ช่วงทรายละเอียดและดินเหนียวจะเบียดติดกันจนอ่านค่า D10, D30 และความลาดชันโค้งไม่ได้"
     },
     {
-      q: "Q4: USCS กับ AASHTO ต่างกันตรงไหนหลักๆ?",
-      a: "USCS ตัดดินละเอียดที่ #200 ≥ 50% ใช้ค่าจริง เน้นฐานราก/เขื่อน ส่วน AASHTO ตัดที่ #200 > 35% และต้องปัดเป็นจำนวนเต็มก่อนเปิดตาราง เน้นงานถนนครับ"
+      cat: "theory", hot: true,
+      q: "Q4: ทำไมต้องดู Cu และ Cc คู่กัน? ถ้า Cu สูงอย่างเดียวทำไมไม่ถือว่าคละดี?",
+      a: "เพราะดินที่ขาดช่วงขนาดกลาง (Gap-graded) อาจมี Cu สูงมากได้ แต่เส้นโค้งเป็นขั้นบันไดทำให้ไม่แน่นจริงครับ",
+      detail: "ค่า Cc ช่วยตรวจความสม่ำเสมอของเส้นโค้ง จึงต้องผ่านทั้ง Cu > 6 และ 1 ≤ Cc ≤ 3 พร้อมกันถึงจัดเป็น SW"
     },
     {
-      q: "Q5: AASHTO ถ้า GI ติดลบหรือเป็น NP รายงานยังไง?",
-      a: "รายงานเป็น 0 ทั้งคู่ครับ และกลุ่ม A-2-6, A-2-7 คำนวณเฉพาะพจน์หลัง 0.01(F−15)(PI−10) ครับ"
+      cat: "theory", hot: false,
+      q: "Q5: ขนาดเม็ดดินที่ได้จากการร่อนคือเส้นผ่านศูนย์กลางจริงไหม?",
+      a: "ไม่ใช่ครับ เป็นขนาดเทียบเท่าจากรูสี่เหลี่ยมที่เม็ดดินรอดผ่านได้",
+      detail: "หากเม็ดดินแบนหรือยาว อาจพลิกตัวลอดผ่านตามแนวทแยงของช่องเปิดที่กว้างกว่าขนาดด้านข้างจริงได้"
+    },
+    // --- หมวด 2: หน้างาน, อุปกรณ์ และ QC (5 ข้อ) ---
+    {
+      cat: "lab", hot: false,
+      q: "Q6: ทำไมต้องใช้แปรงขนอ่อนกับตะแกรงเบอร์ 100 และ 200?",
+      a: "เพราะตาข่ายเบอร์ละเอียดบางมาก (เบอร์ 200 = 0.075 มม.) หากขัดด้วยแปรงแข็งช่องเปิดจะยืด บิด หรือขาดครับ",
+      detail: "แนะนำให้ปัดจากด้านใต้ตะแกรงเบาๆ เพื่อให้เม็ดที่ติดค้างหลุดออกโดยไม่ดันลวดตาข่ายเสียรูป"
     },
     {
-      q: "Q6: ทำไม AASHTO ตัดดินละเอียดเข้มกว่า (35% vs 50%)?",
-      a: "ถนนรับแรงล้อรถซ้ำๆ ใกล้ผิวและโดนน้ำง่าย ถ้ามีดินละเอียดเกิน 35% จะเต็มโพรงเม็ดหยาบ ทำให้บวมหด เสียกำลัง หรือปั๊มโคลนขึ้นผิวทางไวครับ"
+      cat: "lab", hot: false,
+      q: "Q7: ทำไมชุดนี้เลือกใส่ 3/8\" และ No. 20 แต่ถอด No. 60 ออก?",
+      a: "เครื่องเขย่ารองรับได้ 7 ชั้น จึงใส่ 3/8\" บนสุดเป็นจุด 100% ผ่าน คง 4 เบอร์บังคับครบ (No. 4, 10, 40, 200) ครับ",
+      detail: "และเก็บ No. 20 ไว้ช่วยเกลี่ยเส้นโค้งช่วงทรายกลางให้โค้งเรียบขึ้น (หากใช้เครื่องแกนสั้นสามารถถอด No. 20 ออกได้ตามคู่มือ)"
+    },
+    {
+      cat: "lab", hot: true,
+      q: "Q8: ถ้าเขย่าน้อยเกินไป (<10 นาที) หรือนานเกินไป (>20 นาที) ผลจะเพี้ยนทางไหน?",
+      a: "น้อยไปจะเพี้ยนไปทางเม็ดหยาบ (เม็ดเล็กตกไม่หมด) แต่นานไปจะเพี้ยนไปทางเม็ดละเอียด (เม็ดเสียดสีจนแตก) ครับ",
+      detail: "กลุ่มเราจึงตั้งเวลาไว้ที่ 15 นาที ซึ่งอยู่กึ่งกลางช่วงมาตรฐาน 10–20 นาทีตามคู่มือ"
+    },
+    {
+      cat: "lab", hot: true,
+      q: "Q9: ทำไมต้องคุมมวลขั้นต่ำ (ตาราง 6.5) และห้ามเทดินมากเกินไป (Overload)?",
+      a: "น้อยไปจะไม่เป็นตัวแทนดินจริง ส่วนมากไปเม็ดดินจะอุดตันหน้าตะแกรงจนเม็ดเล็กลอดลงไม่ได้ครับ",
+      detail: "ถ้าตัวอย่างน้อย เม็ดใหญ่เพียงไม่กี่เม็ดจะทำให้ % คลาดเคลื่อนสูง ส่วนตัวอย่างมากเกินจะทำให้ผลเพี้ยนไปทางหยาบ"
+    },
+    {
+      cat: "lab", hot: true,
+      q: "Q10: ถ้าชั่งรวมแล้วมวลหายเกิน 2% หรือน้ำหนักรวมเกินก่อนร่อน จะแก้อย่างไร?",
+      a: "ถ้าหายเกิน 2% ให้ตรวจทรายหกหรือค้างตามตะแกรง หากหาไม่เจอต้องร่อนใหม่ครับ",
+      detail: "ถ้าน้ำหนักรวมเกิน 100% มักเกิดจากหักน้ำหนักตะแกรงเปล่าผิด ดินเก่าค้างในตะแกรง หรือดินดูดความชื้น ต้องตรวจซ้ำทุกใบ"
+    },
+    // --- หมวด 3: กับดักและเคสก้ำกึ่ง Lab 7 (5 ข้อ) ---
+    {
+      cat: "classify", hot: true,
+      q: "Q11: USCS กับ AASHTO ต่างกันหลักๆ ตรงไหน และทำไมตัดดินละเอียดไม่เท่ากัน?",
+      a: "USCS ตัดที่ #200 ≥ 50% ใช้ค่าจริง เน้นฐานราก/เขื่อน ส่วน AASHTO ตัดที่ #200 > 35% และปัดจำนวนเต็มก่อน เน้นงานถนนครับ",
+      detail: "งานถนนรับแรงล้อซ้ำใกล้ผิวดินและโดนน้ำฝนง่าย เมื่อมีดินละเอียดเกิน 35% จะเต็มโพรงเม็ดหยาบ ทำให้บวมหดและปั๊มโคลนขึ้นผิวทางเร็ว"
+    },
+    {
+      cat: "classify", hot: true,
+      q: "Q12: กับดัก USCS — แยกกรวด (G) กับทราย (S) ดูที่ค้างเบอร์ 4 เกิน 50% ของส่วนไหน?",
+      a: "ดูเทียบกับ \"เฉพาะส่วนดินเม็ดหยาบที่ค้างเบอร์ 200\" ครับ ไม่ใช่เทียบกับดินทั้งหมด",
+      detail: "ตัวอย่าง: ผ่าน #200 = 40% (ส่วนหยาบ = 60%) ถ้าค้าง #4 = 35% เกินครึ่งของ 60% จะถือเป็นกรวด (G) แม้ 35% จะน้อยกว่า 50% ของทั้งก้อน"
+    },
+    {
+      cat: "classify", hot: true,
+      q: "Q13: ใน USCS ช่วงผ่าน #200 = 5–12% (รหัสคู่ เช่น SW-SM) ตัวแรกกับตัวหลังดูจากอะไร?",
+      a: "รหัสแรก (SW/SP) ดูจากความคละตัว Cu และ Cc ส่วนรหัสหลัง (SM/SC) ดูชนิดดินละเอียดจากเส้น A-line ครับ",
+      detail: "ใช้เพื่อบอกว่าดินมีทั้งสมบัติของดินหยาบสะอาดและมีปริมาณดินละเอียดมากพอที่จะเริ่มส่งผลต่อการซึมน้ำหรือความเหนียว"
+    },
+    {
+      cat: "classify", hot: true,
+      q: "Q14: เส้น A-line กับ U-line บน Plasticity Chart ต่างกันอย่างไร?",
+      a: "A-line ใช้แยกดินเหนียว (C) ออกจากตะกอน (M) ส่วน U-line คือขอบเขตบนสุดของดินธรรมชาติครับ",
+      detail: "หากจุด (LL, PI) ตกอยู่เหนือเส้น U-line แสดงว่าผลการทดสอบ LL หรือ PL น่าจะผิดพลาด ต้องตรวจสอบหรือทดสอบซ้ำ"
+    },
+    {
+      cat: "classify", hot: true,
+      q: "Q15: กฎค่า GI ของ AASHTO และวิธีแยก A-7-5 กับ A-7-6 ทำอย่างไร?",
+      a: "GI ติดลบหรือดิน NP ให้รายงาน 0 และ A-2-6, A-2-7 ใช้เฉพาะพจน์หลัง 0.01(F−15)(PI−10) ครับ",
+      detail: "ส่วนการแยกกลุ่ม A-7: ถ้า PI ≤ LL − 30 จะเป็น A-7-5 (พลาสติกปานกลาง) และถ้า PI > LL − 30 จะเป็น A-7-6 (ดินเหนียวพลาสติกสูงมาก)"
+    },
+    // --- หมวด 4: การประยุกต์ใช้งานวิศวกรรมจริง (3 ข้อ) ---
+    {
+      cat: "eng", hot: true,
+      q: "Q16: งานวิศวกรรมแบบไหนควรเลือก SW และงานไหนเลือก SP?",
+      a: "งานฐานรากหรือคันทางที่ต้องการรับแรงสูงและทรุดตัวน้อยเลือก SW ส่วนงานชั้นกรองหรือระบายน้ำเลือก SP ครับ",
+      detail: "เพราะ SW เม็ดคละดีอัดตัวแน่นกว่า ส่วน SP โพรงกว้างระบายน้ำไว แต่ต้องออกแบบขนาดไม่ให้ดินข้างเคียงถูกน้ำพัดลอดผ่าน (Piping)"
+    },
+    {
+      cat: "eng", hot: false,
+      q: "Q17: ทำไมทรายสะอาดจำแนกได้จาก Lab 6 อย่างเดียว แต่บางดินต้องใช้ผล LL, PL ร่วมด้วย?",
+      a: "ดินหยาบสะอาดไม่มีความเหนียว (NP) จึงใช้กราฟร่อนตะแกรงอย่างเดียวได้ครับ",
+      detail: "แต่เมื่อมีดินละเอียดปนเกินเกณฑ์ พฤติกรรมจะถูกควบคุมด้วยน้ำและความเหนียว จึงต้องใช้ค่า Atterberg Limits (LL, PL) มาจำแนก"
+    },
+    {
+      cat: "eng", hot: false,
+      q: "Q18: กรณีทรายมีดินเหนียวเกาะเม็ดทำอย่างไร และค่า GI สูงกระทบการออกแบบถนนอย่างไร?",
+      a: "ต้องล้างผ่าน #200 (Wet Sieving) แล้วอบแห้งที่ 110±5 °C ครับ ส่วน GI สูงแปลว่าดินรองพื้นทางคุณภาพต่ำ",
+      detail: "นำมวลที่ล้างออกไปรวมคิด % Finer ส่วนงานถนนที่มี GI สูงต้องออกแบบชั้น Base/Subbase หนาขึ้น หรือปรับปรุงคุณภาพดินก่อนก่อสร้าง"
     }
   ];
 
@@ -3684,6 +3945,7 @@
       replayCurveAnim();
     }
     renderNotesDrawer();
+    if (typeof ndBody !== "undefined" && ndBody) ndBody.scrollTop = 0;
   }
 
   prevBtn.addEventListener("click", () => goToSlide(currentSlide - 1));
@@ -3732,9 +3994,38 @@
   const notesBackdrop = document.getElementById("notes-backdrop");
   const ndTitle = document.getElementById("nd-title");
   const ndBody = document.getElementById("nd-body");
+  const ndSlideNav = document.getElementById("nd-slide-nav");
+  const ndSlidePills = document.getElementById("nd-slide-pills");
+  const ndPrev = document.getElementById("nd-prev");
+  const ndNext = document.getElementById("nd-next");
+  const ndToggleSlides = document.getElementById("nd-toggle-slides");
   let activeNotesTab = "script";
+  let activeQaCat = "all";
+
+  // Build 1..7 slide switcher pills inside Notes Drawer
+  for (let i = 1; i <= TOTAL_SLIDES; i++) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "nd-slide-pill";
+    btn.dataset.slide = String(i);
+    btn.textContent = String(i);
+    btn.title = `ไปที่สไลด์ ${i}`;
+    btn.addEventListener("click", () => {
+      goToSlide(i);
+      ndBody.scrollTop = 0;
+    });
+    ndSlidePills.appendChild(btn);
+  }
+  ndPrev.addEventListener("click", () => { goToSlide(currentSlide - 1); ndBody.scrollTop = 0; });
+  ndNext.addEventListener("click", () => { goToSlide(currentSlide + 1); ndBody.scrollTop = 0; });
+  ndToggleSlides.addEventListener("click", () => {
+    document.body.classList.add("mobile-show-slides");
+    closeNotes();
+    fitStage();
+  });
 
   function openNotes(tab) {
+    document.body.classList.remove("mobile-show-slides");
     if (tab) activeNotesTab = tab;
     document.querySelectorAll(".nd-tab").forEach(t => {
       t.classList.toggle("active", t.dataset.tab === activeNotesTab);
@@ -3754,7 +4045,13 @@
   function renderNotesDrawer() {
     ndTitle.textContent = activeNotesTab === "script"
       ? `โพยพูด — สไลด์ ${currentSlide} / ${TOTAL_SLIDES}`
-      : `คำถามเก็ง Q&A (6 ข้อ)`;
+      : `คำถามเก็ง Q&A (${QA_LIST.length} ข้อ)`;
+    ndSlideNav.classList.toggle("hidden", activeNotesTab !== "script");
+    ndPrev.disabled = currentSlide === 1;
+    ndNext.disabled = currentSlide === TOTAL_SLIDES;
+    ndSlidePills.querySelectorAll(".nd-slide-pill").forEach(b => {
+      b.classList.toggle("active", parseInt(b.dataset.slide, 10) === currentSlide);
+    });
     if (activeNotesTab === "script") {
       const note = NOTES[currentSlide];
       if (!note) { ndBody.innerHTML = ""; return; }
@@ -3779,12 +4076,31 @@
         </div>
       `;
     } else {
-      ndBody.innerHTML = QA_LIST.map(item => `
+      const catMap = Object.fromEntries(QA_CATS.map(c => [c.key, c.label]));
+      const filtersHtml = QA_CATS.map(c => {
+        const cnt = c.key === "all" ? QA_LIST.length : QA_LIST.filter(x => x.cat === c.key).length;
+        return `<button type="button" class="nd-qa-chip${activeQaCat === c.key ? " active" : ""}" data-cat="${c.key}">${c.label} (${cnt})</button>`;
+      }).join("");
+      const filtered = activeQaCat === "all" ? QA_LIST : QA_LIST.filter(x => x.cat === activeQaCat);
+      const cardsHtml = filtered.map(item => `
         <div class="nd-note-item">
+          <div class="nd-qa-head">
+            <span class="nd-qa-cat">${catMap[item.cat] || item.cat}</span>
+            ${item.hot ? `<span class="nd-qa-hot">⭐ ถามบ่อย</span>` : ""}
+          </div>
           <div class="nd-qa-q">${item.q}</div>
           <div class="nd-qa-a">${item.a}</div>
+          ${item.detail ? `<div class="nd-qa-detail">${item.detail}</div>` : ""}
         </div>
       `).join("");
+      ndBody.innerHTML = `<div class="nd-qa-filters">${filtersHtml}</div>${cardsHtml}`;
+      ndBody.querySelectorAll(".nd-qa-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          activeQaCat = chip.dataset.cat;
+          renderNotesDrawer();
+          ndBody.scrollTop = 0;
+        });
+      });
     }
   }
   document.getElementById("dock-notes").addEventListener("click", () => toggleNotes());
@@ -3795,8 +4111,33 @@
       activeNotesTab = tab.dataset.tab;
       document.querySelectorAll(".nd-tab").forEach(t => t.classList.toggle("active", t === tab));
       renderNotesDrawer();
+      ndBody.scrollTop = 0;
     });
   });
+
+  // Touch Swipe Left/Right on #nd-body (change slides directly from script view on mobile)
+  (function () {
+    let sx = 0, sy = 0, tracking = false;
+    ndBody.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1 || activeNotesTab !== "script") { tracking = false; return; }
+      if (e.target.closest("button")) { tracking = false; return; }
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+    ndBody.addEventListener("touchend", (e) => {
+      if (!tracking || e.changedTouches.length !== 1) return;
+      tracking = false;
+      if (activeNotesTab !== "script") return;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) goToSlide(currentSlide + 1);
+        else goToSlide(currentSlide - 1);
+        ndBody.scrollTop = 0;
+      }
+    }, { passive: true });
+  })();
 
   // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
@@ -5184,7 +5525,10 @@
   fitStage();
   goToSlide(getInitialSlide(), true);
   applyInitialPopupFromUrl();
-  if (new URLSearchParams(window.location.search).get("notes") === "1") {
+  const bootNotes = new URLSearchParams(window.location.search).get("notes");
+  if (bootNotes === "qa") {
+    openNotes("qa");
+  } else if (bootNotes === "1") {
     openNotes("script");
   }
 })();
