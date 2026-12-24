@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Lab 6–7 Preview | Group 3 Sec 712 (v8.10 Interactive Web)</title>
+<title>Lab 6–7 Preview | Group 3 Sec 712 (v8.12 Interactive Web)</title>
 <style>
   :root {
     --dark-outer: #091322;
@@ -389,7 +389,7 @@
   .s1-left {
     position: absolute;
     left: 66px;
-    top: 82px;
+    top: 132px;
     width: 556px;
   }
   .s1-kicker {
@@ -406,7 +406,7 @@
     letter-spacing: 0.6px;
   }
   .s1-h1 {
-    margin-top: 34px;
+    margin-top: 0;
     font-size: 46px;
     font-weight: 700;
     line-height: 1.22;
@@ -452,16 +452,16 @@
   .s1-canvas-card {
     position: absolute;
     left: 640px;
-    top: 86px;
+    top: 122px;
     width: 582px;
-    height: 536px;
+    height: 468px;
     border-radius: 18px;
     background: #0C1A30;
     border: 1.4px solid var(--dark-line);
-    padding: 16px 18px 12px;
+    padding: 20px 18px 10px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
   }
   #cv-water {
     width: 544px;
@@ -554,6 +554,41 @@
     line-height: 1.48;
     color: var(--text);
     flex: 1;
+  }
+  .qual-cmp {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #E5E7EB;
+  }
+  .qual-pill {
+    border-radius: 9px;
+    padding: 7px 9px;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .qual-pill.sw {
+    background: var(--blue-soft);
+    border: 1.2px solid rgba(29, 78, 216, 0.25);
+    color: var(--blue);
+  }
+  .qual-pill.sp {
+    background: var(--earth-soft);
+    border: 1.2px solid rgba(194, 89, 26, 0.25);
+    color: var(--earth-text);
+  }
+  .qual-pill .qp-k {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.85;
+  }
+  .qual-pill .qp-v {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 2px;
   }
   .bar-row {
     display: flex;
@@ -675,12 +710,25 @@
   .s3-sim-card {
     position: absolute;
     left: 48px;
-    top: 218px;
+    top: 140px;
     width: 734px;
-    height: 454px;
-    padding: 12px 16px 10px;
+    height: 526px;
+    padding: 16px 18px 14px;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+  }
+  .s3-legend-bar {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
+    padding: 9px 13px;
+    font-size: 11.8px;
+    color: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
   }
   .s3-sim-head {
     display: flex;
@@ -715,8 +763,8 @@
     position: absolute;
     left: 800px;
     right: 48px;
-    top: 218px;
-    height: 454px;
+    top: 140px;
+    height: 526px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -1605,6 +1653,20 @@
     font-weight: 700;
     color: var(--text);
   }
+  .uscs-at-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 10.6px;
+    color: #334155;
+    flex-shrink: 0;
+  }
+  .uscs-at-note b { color: var(--navy); }
   .gi-note {
     font-size: 10.7px;
     color: var(--muted);
@@ -2827,7 +2889,6 @@
       <div class="topbar"><div class="topbar-l"></div><div class="topbar-r"></div></div>
 
       <div class="s1-left">
-        <div class="s1-kicker">LAB PREVIEW &nbsp;•&nbsp; 02232352</div>
         <h1 class="s1-h1">ทราย 2 กอง<br>หน้าตาเหมือนกัน...</h1>
         <h2 class="s1-h2">แต่แตกต่างกันมาก</h2>
         <div class="s1-accent"></div>
@@ -2843,13 +2904,6 @@
 
       <div class="s1-canvas-card">
         <canvas id="cv-water"></canvas>
-        <div class="s1-sim-bar">
-          <span class="s1-sim-note">จำลองการซึมผ่านของน้ำ • จุดสีฟ้า = หยดน้ำ</span>
-          <div style="display:flex;gap:7px;">
-            <button class="ctrl-btn dark" id="btn-water-reset" type="button">↺ ปล่อยน้ำใหม่</button>
-            <button class="ctrl-btn gold" id="btn-water-toggle" type="button">❚❚ หยุด</button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -2875,9 +2929,9 @@
             ดีสำหรับชั้นกรอง/ระบายน้ำ<br>
             แต่เสี่ยงรั่วซึมในเขื่อนดิน
           </div>
-          <div>
-            <div class="bar-row"><span class="bar-lbl" style="color:var(--blue);">SW คละดี</span><div class="bar-track"><div class="bar-fill" style="width:32%;background:var(--blue);"></div></div></div>
-            <div class="bar-row"><span class="bar-lbl" style="color:var(--earth-text);">SP เท่ากัน</span><div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--earth);"></div></div></div>
+          <div class="qual-cmp">
+            <div class="qual-pill sw"><span class="qp-k">SW คละดี</span><span class="qp-v">ซึมช้ากว่า</span></div>
+            <div class="qual-pill sp"><span class="qp-k">SP เท่ากัน</span><span class="qp-v">ซึมเร็วกว่า</span></div>
           </div>
         </div>
 
@@ -2895,9 +2949,9 @@
             รับน้ำหนักฐานรากและชั้นถนน<br>
             ได้ดีกว่าดินเม็ดขนาดเดียว
           </div>
-          <div>
-            <div class="bar-row"><span class="bar-lbl" style="color:var(--blue);">SW คละดี</span><div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--blue);"></div></div></div>
-            <div class="bar-row"><span class="bar-lbl" style="color:var(--earth-text);">SP เท่ากัน</span><div class="bar-track"><div class="bar-fill" style="width:42%;background:var(--earth);"></div></div></div>
+          <div class="qual-cmp">
+            <div class="qual-pill sw"><span class="qp-k">SW คละดี</span><span class="qp-v">สูงกว่า</span></div>
+            <div class="qual-pill sp"><span class="qp-k">SP เท่ากัน</span><span class="qp-v">ต่ำกว่า</span></div>
           </div>
         </div>
 
@@ -2915,9 +2969,9 @@
             เมื่อเจอแรงสั่นหรือน้ำหนักกด<br>
             มีโอกาสทรุดตัวมากกว่า
           </div>
-          <div>
-            <div class="bar-row"><span class="bar-lbl" style="color:var(--blue);">SW คละดี</span><div class="bar-track"><div class="bar-fill" style="width:25%;background:var(--blue);"></div></div></div>
-            <div class="bar-row"><span class="bar-lbl" style="color:var(--earth-text);">SP เท่ากัน</span><div class="bar-track"><div class="bar-fill" style="width:82%;background:var(--earth);"></div></div></div>
+          <div class="qual-cmp">
+            <div class="qual-pill sw"><span class="qp-k">SW คละดี</span><span class="qp-v">น้อยกว่า</span></div>
+            <div class="qual-pill sp"><span class="qp-k">SP เท่ากัน</span><span class="qp-v">มากกว่า</span></div>
           </div>
         </div>
       </div>
@@ -2960,26 +3014,9 @@
     <!-- ==================== SLIDE 3 ==================== -->
     <section class="slide slide-light" id="slide-3" data-slide="3">
       <div class="topbar"><div class="topbar-l"></div><div class="topbar-r"></div></div>
-      <div class="tag-pill navy">BIG PICTURE</div>
-      <h1 class="slide-title">ตะแกรง 7 ชั้น และลำดับการทำงาน</h1>
+      <div class="tag-pill navy">LAB 6 • อุปกรณ์ &amp; ตะแกรง</div>
+      <h1 class="slide-title">อุปกรณ์จริงและโครงสร้างตะแกรง 7 ชั้น</h1>
       <div class="divider"></div>
-
-      <div class="s3-flow">
-        <div class="flow-step">
-          <div class="flow-num">01</div>
-          <div><div class="flow-title">เตรียมทราย &amp; ตะแกรง</div><div class="flow-sub">ชั่งเปล่า • เรียงใหญ่ → เล็ก</div></div>
-        </div>
-        <div class="arr-r" style="font-size:19px;">→</div>
-        <div class="flow-step">
-          <div class="flow-num">02</div>
-          <div><div class="flow-title">เขย่า Sieve Shaker</div><div class="flow-sub">ตั้งเวลา 15 นาที</div></div>
-        </div>
-        <div class="arr-r" style="font-size:19px;">→</div>
-        <div class="flow-step navy">
-          <div class="flow-num">03</div>
-          <div><div class="flow-title">ชั่งน้ำหนักดินที่ค้าง &amp; กราฟ</div><div class="flow-sub">เช็ก % Loss • อ่าน D<sub>10,30,60</sub></div></div>
-        </div>
-      </div>
 
       <div class="card s3-sim-card">
         <div class="s3-sim-head">
@@ -2993,6 +3030,10 @@
             <canvas id="cv-sieve"></canvas>
           </div>
           <div id="sieve-html-list" aria-label="รายละเอียดเบอร์ตะแกรง"></div>
+        </div>
+        <div class="s3-legend-bar">
+          <span><b>4 เบอร์บังคับ:</b> No. 4 (USCS) • No. 10, No. 40 (AASHTO) • No. 200 (ทั้ง 2 ระบบ)</span>
+          <span><b>เวลาเขย่าตามคู่มือ:</b> 10–20 นาที</span>
         </div>
       </div>
 
@@ -3052,11 +3093,11 @@
             <span class="act-title">เขย่า Sieve Shaker</span>
           </div>
           <div class="act-body">
-            <div class="act-stat" style="color:var(--navy);">เวลาเขย่า: 15 นาที</div>
+            <div class="act-stat" style="color:var(--navy);">เวลาเขย่า: 10–20 นาที</div>
             <div class="act-list">
               <p>เททรายแห้งลงตะแกรงชั้นบนสุด (3/8") แล้วปิดฝาให้สนิท</p>
               <p>ล็อกแกนยึดเครื่องเขย่าทั้งสองข้างให้แน่นก่อนเปิดสวิตช์</p>
-              <p>เขย่าพอดี 15 นาที = แยกขนาดครบ แต่ไม่เสียดสีจนเม็ดแตก</p>
+              <p>เขย่า 10–20 นาที = แยกขนาดครบ ไม่เสียดสีจนเม็ดแตก</p>
             </div>
           </div>
         </div>
@@ -3081,8 +3122,8 @@
         <div class="qc-box qc-do">
           <div><span class="pill" style="background:var(--green);color:#fff;">✓ &nbsp;DO — สิ่งที่ต้องทำและเข้าใจ</span></div>
           <div class="qc-list">
-            <p>ล็อกฝาและแกนยึดเครื่องเขย่าให้แน่นทุกครั้งก่อนเปิดสวิตช์</p>
-            <p>เช็กมวลรวมหลังร่อนเทียบก่อนร่อนทันที (กันข้อมูลคลาดเคลื่อน)</p>
+            <p>ตรวจความสะอาดตะแกรงทุกใบก่อนชั่งเปล่า (ป้องกันดินเก่าค้าง)</p>
+            <p>เลือกแปรงให้ถูกชนิด: ขนแข็ง = ตะแกรงหยาบ, ขนอ่อน = ปัดใต้ #100–#200</p>
             <p>ข้อควรรู้: ขนาดที่ได้คือ <span class="hover-term teal" data-pop="equiv">"ขนาดเทียบเท่าจากรูสี่เหลี่ยม" <span class="info-i">ⓘ</span></span></p>
           </div>
         </div>
@@ -3258,6 +3299,10 @@
             </div>
 
             <div id="uscs-use-box"></div>
+            <div class="uscs-at-note">
+              <span><b>LL</b> พิกัดเหลว • <b>PL</b> พิกัดพลาสติก • <b>PI</b> = LL−PL • <b>NP</b> ไม่เหนียว</span>
+              <span class="hover-term teal" data-pop="npllpi" style="font-size:10.3px;flex-shrink:0;">อธิบาย <span class="info-i">ⓘ</span></span>
+            </div>
           </div>
         </div>
 
@@ -3425,7 +3470,8 @@
             </div>
 
             <div class="s7v8-sublbl">
-              กราฟ Plasticity Chart (คู่มือรูป 7.3 หน้า 96)
+              <span>กราฟ Plasticity Chart (คู่มือรูป 7.3 หน้า 96)</span>
+              <span class="hover-term teal" data-pop="npllpi" style="font-size:10.6px;">LL, PL, PI, NP <span class="info-i">ⓘ</span></span>
             </div>
             <div class="s7v8-svg-box">
               <svg id="s7-pchart" viewBox="0 0 560 176" aria-label="Casagrande Plasticity Chart">
@@ -3500,7 +3546,7 @@
             </div>
 
             <div class="s7v8-sublbl">
-              ตัวอย่างการอ่านตาราง:
+              ขั้น 2 • อ่านตาราง 7.1:
               <div class="aa-demo-btns">
                 <button class="aa-demo-btn" type="button" data-scandemo="soilC">SOIL C → A-1-a</button>
                 <button class="aa-demo-btn active" type="button" data-scandemo="sw">ทราย SW → A-1-b</button>
@@ -3639,7 +3685,7 @@
       speaker: "คนที่ 1 (หน้า 1–2)",
       time: "~1 นาที",
       goal: "เปิดประเด็นให้เห็นความต่างระหว่างทรายคละดี (SW) กับทรายคละไม่ดี (SP)",
-      cue: "กดปุ่ม \"↺ ปล่อยน้ำใหม่\" ตอนเริ่มพูด แล้วชี้เทียบวงซ้าย (SW) กับวงขวา (SP)",
+      cue: "ชี้เทียบภาพจำลองการซึมผ่านของน้ำระหว่างวงซ้าย (SW) กับวงขวา (SP)",
       lines: [
         "สวัสดีครับอาจารย์และเพื่อนๆ วันนี้กลุ่ม 3 จะมานำเสนอ Lab 6 และ Lab 7 ครับ จากภาพจำลองบนจอ ทราย 2 กองนี้ดูคล้ายกัน แต่พอปล่อยน้ำลงไปจะเห็นความต่างชัดเจน",
         "ฝั่งซ้าย (SW) มีเม็ดเล็ก กลาง และใหญ่แทรกเต็มช่องว่าง น้ำจึงซึมผ่านช้า ดินแน่นและรับแรงได้ดี",
@@ -3667,15 +3713,15 @@
     3: {
       speaker: "คนที่ 2 (หน้า 3–4)",
       time: "~1.5 นาที",
-      goal: "อธิบายลำดับงาน 3 ขั้น การจัดตะแกรง 7 ชั้น และอุปกรณ์จริงในห้องแลป",
+      goal: "อธิบายการจัดชุดตะแกรง 7 ชั้น และแนะนำอุปกรณ์จริงในห้องแลป",
       cue: "กดปุ่ม \"↻ เขย่าใหม่ (1 รอบ)\" แล้วชี้รูป \"ชุดตะแกรงทองเหลือง\" กับ \"เครื่องเขย่าตะแกรง (Sieve Shaker)\" ด้านขวา (แตะที่เบอร์ตะแกรงเพื่อดูรายละเอียดเพิ่มได้)",
       lines: [
-        "ลำดับการทำงาน Lab 6 แบ่งเป็น 3 ขั้นหลักครับ คือ เตรียมทรายและชั่งตะแกรงเปล่า → เขย่าด้วยเครื่อง Sieve Shaker 15 นาที → แล้วชั่งน้ำหนักดินที่ค้างเพื่อนำไปพล็อตกราฟ",
-        "ชุดตะแกรงที่เราจัดใช้มี 7 ชั้น เรียงจากรูใหญ่ลงรูเล็กครับ โดยใส่เบอร์ 3/8\" ไว้บนสุดเป็นจุด 100% ผ่าน คงเบอร์บังคับไว้ครบคือ No. 4, 10, 40, 200 และเก็บ No. 20 ไว้ช่วยเกลี่ยช่วงทรายกลาง",
-        "ด้านขวาคืออุปกรณ์จริงในห้องแลปครับ ได้แก่ ชุดตะแกรงทองเหลืองพร้อมฝาปิดและถาดรอง (Pan) และเครื่องเขย่าตะแกรง (Sieve Shaker) ที่มีแกนล็อกสูง 2 ข้าง ใส่ครบ 7 ชั้นได้พอดี และตั้งเวลาได้ 0–30 นาที"
+        "หน้านี้เป็นชุดอุปกรณ์และตะแกรง 7 ชั้นที่เราใช้ใน Lab 6 ครับ เรียงจากรูใหญ่บนสุดลงไปรูเล็กล่างสุดจนถึงถาดรอง (Pan)",
+        "เราใส่เบอร์ 3/8\" ไว้บนสุดเป็นจุด 100% ผ่าน คงเบอร์บังคับไว้ครบ 4 เบอร์คือ No. 4 (แบ่งกรวด-ทราย USCS), No. 10 กับ No. 40 (AASHTO) และ No. 200 (แบ่งหยาบ-ละเอียดทั้ง 2 ระบบ) พร้อมเก็บ No. 20 ไว้ช่วยเกลี่ยช่วงทรายกลาง",
+        "ด้านขวาคืออุปกรณ์จริงในห้องแลปครับ ได้แก่ ชุดตะแกรงทองเหลืองพร้อมฝาปิดและถาดรอง และเครื่องเขย่าตะแกรง (Sieve Shaker) ที่มีแกนล็อกสูง 2 ข้าง ใส่ครบ 7 ชั้นได้พอดี และตั้งเวลาได้ 0–30 นาที"
       ],
       handoffLabel: "➡️ ส่งต่อ",
-      handoff: "ต่อไปมาดูขั้นตอนการทดลองจริงและข้อควรระวังในหน้าถัดไปครับ"
+      handoff: "รู้จักชุดตะแกรงและอุปกรณ์ครบแล้ว ต่อไปมาดูขั้นตอนการทดลองจริง 3 ขั้นและข้อควรระวังในหน้าถัดไปครับ"
     },
     4: {
       speaker: "คนที่ 2 (หน้า 3–4)",
@@ -3685,7 +3731,7 @@
       lines: [
         "ขั้นตอนการทดลอง Lab 6 แบ่งเป็น 3 ขั้นตอนหลักครับ",
         "ขั้นที่ 1 เตรียมตัวอย่างและชั่งตะแกรง — ใช้ทรายแห้งประมาณ 300–500 กรัม ซึ่งมากกว่าเกณฑ์ขั้นต่ำในตาราง 6.5 ชั่งตะแกรงเปล่าและถาดรองไว้ก่อนทุกใบ และถ้ามีดินเหนียวเกาะเม็ด ให้ล้างผ่านเบอร์ 200 แล้วอบแห้งก่อนร่อนครับ",
-        "ขั้นที่ 2 เขย่าด้วย Sieve Shaker — เททรายลงชั้นบนสุด ปิดฝา ล็อกแกนยึดทั้งสองข้างให้แน่น แล้วตั้งเวลาเขย่า 15 นาที เพื่อให้เม็ดดินแยกขนาดได้ครบโดยไม่เสียดสีจนเม็ดแตก",
+        "ขั้นที่ 2 เขย่าด้วย Sieve Shaker — เททรายลงชั้นบนสุด ปิดฝา ล็อกแกนยึดทั้งสองข้างให้แน่น แล้วตั้งเวลาเขย่า 10 ถึง 20 นาทีตามคู่มือ เพื่อให้เม็ดดินแยกขนาดได้ครบโดยไม่เสียดสีจนเม็ดแตก",
         "ขั้นที่ 3 ชั่งน้ำหนักดินที่ค้างและตรวจมวลหาย — เคาะและปัดดินค้างลงชั่งละเอียด 0.1 กรัม โดยใช้แปรงขนแข็งกับตะแกรงหยาบ และใช้แปรงขนอ่อนปัดด้านใต้เบอร์ 100 กับ 200 เบาๆ เพื่อไม่ให้ตาข่ายเสียรูป จากนั้นรวมมวลทุกชั้นเทียบกับมวลตั้งต้น โดยมวลหายต้องไม่เกิน 1–2% ครับ"
       ],
       handoffLabel: "➡️ ส่งต่อให้คนที่ 3",
@@ -3709,12 +3755,13 @@
       speaker: "คนที่ 4 (หน้า 6)",
       time: "~1.5 นาที",
       goal: "เปรียบเทียบความต่างระหว่าง USCS กับ AASHTO และภาพรวมกลุ่มดินของทั้ง 2 ระบบ",
-      cue: "ชี้ตารางเปรียบเทียบตรงกลาง (จุดตัด #200 และกฎปัดเลข) แล้วคลิกปุ่มตัวอย่างฝั่งซ้าย 2–3 ปุ่ม เช่น SW, SP, CL พร้อมชี้กลุ่มดิน A-1 ถึง A-7 ฝั่งขวา",
+      cue: "ชี้ตารางเปรียบเทียบตรงกลาง (จุดตัด #200 และกฎปัดเลข) คลิกปุ่มตัวอย่างฝั่งซ้าย 2–3 ปุ่ม (เช่น SW, SP, CL) ชี้แถบ LL, PL, PI, NP ด้านล่างการ์ดซ้าย (กดดู ⓘ ได้) และชี้กลุ่มดิน A-1 ถึง A-7 ฝั่งขวา",
       lines: [
         "ใน Lab 7 เราจำแนกดินด้วย 2 ระบบครับ คือ USCS กับ AASHTO ซึ่งออกแบบมาสำหรับงานคนละประเภทกัน",
         "ระบบ USCS ใช้กับงานวิศวกรรมทั่วไป เช่น ฐานราก เขื่อนดิน และชั้นระบายน้ำ ใช้ค่าจริงจากผลทดสอบ และแบ่งดินหยาบกับดินละเอียดที่ผ่านตะแกรงเบอร์ 200 ตั้งแต่ 50% ขึ้นไป โดยใช้รหัส 2 ตัวอักษร เช่น SW ทรายคละดี หรือ CL ดินเหนียวความเหนียวต่ำ",
         "ส่วนระบบ AASHTO ใช้กับงานถนนและชั้นดินรองพื้นทางโดยเฉพาะ จึงกำหนดเกณฑ์เข้มงวดกว่า คือตัดเป็นดินละเอียดตั้งแต่ผ่านเบอร์ 200 เกิน 35% เพราะดินละเอียดเมื่อเจอน้ำจะทำให้ชั้นทางเสียหายได้ง่าย และต้องปัดตัวเลขเป็นจำนวนเต็มก่อนเปิดตารางเสมอครับ",
-        "ฝั่งขวาคือกลุ่มดิน AASHTO แบ่งเป็น 7 กลุ่มหลัก ตั้งแต่ A-1 ที่เหมาะกับงานถนนมากที่สุด ไล่ลงไปถึง A-7 ที่คุณภาพต่ำสุด โดยมีค่า Group Index (GI) ในวงเล็บกำกับ ยิ่งใกล้ 0 ยิ่งดีครับ"
+        "ฝั่งขวาคือกลุ่มดิน AASHTO แบ่งเป็น 7 กลุ่มหลัก ตั้งแต่ A-1 ที่เหมาะกับงานถนนมากที่สุด ไล่ลงไปถึง A-7 ที่คุณภาพต่ำสุด โดยมีค่า Group Index (GI) ในวงเล็บกำกับ ยิ่งใกล้ 0 ยิ่งดีครับ",
+        "ส่วนค่าความเหนียวที่ใช้ร่วมใน Lab 7 คือ LL พิกัดเหลว, PL พิกัดพลาสติก, PI คือช่วงความเหนียว (LL ลบ PL) และ NP คือดินไม่เหนียวครับ"
       ],
       handoffLabel: "➡️ ส่งต่อให้คนที่ 5",
       handoff: "ต่อไปขอส่งต่อให้เพื่อนคนที่ 5 อธิบายขั้นตอนการจำแนกดินของทั้ง 2 ระบบครับ"
@@ -3792,7 +3839,7 @@
       cat: "lab", hot: true,
       q: "Q8: ถ้าเขย่าน้อยเกินไป (<10 นาที) หรือนานเกินไป (>20 นาที) ผลจะเพี้ยนทางไหน?",
       a: "น้อยไปจะเพี้ยนไปทางเม็ดหยาบ (เม็ดเล็กตกไม่หมด) แต่นานไปจะเพี้ยนไปทางเม็ดละเอียด (เม็ดเสียดสีจนแตก) ครับ",
-      detail: "กลุ่มเราจึงตั้งเวลาไว้ที่ 15 นาที ซึ่งอยู่กึ่งกลางช่วงมาตรฐาน 10–20 นาทีตามคู่มือ"
+      detail: "ตามคู่มือปฏิบัติการจึงกำหนดช่วงเวลาเขย่าไว้ที่ 10–20 นาที เพื่อให้แยกขนาดครบโดยเม็ดดินไม่แตกหัก"
     },
     {
       cat: "lab", hot: true,
@@ -4502,13 +4549,6 @@
     wCtx.fillText("VS", 272, CY_CIRC + 5);
     wCtx.restore();
 
-    // Relative speed hint at bottom
-    wCtx.fillStyle = "#CBD5E0";
-    wCtx.font = "700 11.5px 'Leelawadee UI', Tahoma, sans-serif";
-    wCtx.textAlign = "center";
-    wCtx.fillText("อัตราซึมน้ำ: ช้ามาก (ช่องว่างแคบและคดเคี้ยว)", SW_CX, 402);
-    wCtx.fillText("อัตราซึมน้ำ: เร็วกว่า ~6 เท่า (ช่องว่างตรงและกว้าง)", SP_CX, 402);
-
     if (waterRunning) waterTime += 1;
     waterRaf = requestAnimationFrame(renderWaterFrame);
   }
@@ -4518,15 +4558,6 @@
   function stopWaterLoop() {
     if (waterRaf) { cancelAnimationFrame(waterRaf); waterRaf = null; }
   }
-  document.getElementById("btn-water-reset").addEventListener("click", () => {
-    resetWater();
-    waterRunning = true;
-    document.getElementById("btn-water-toggle").textContent = "❚❚ หยุด";
-  });
-  document.getElementById("btn-water-toggle").addEventListener("click", (e) => {
-    waterRunning = !waterRunning;
-    e.currentTarget.textContent = waterRunning ? "❚❚ หยุด" : "▶ เล่น";
-  });
 
   // =========================================================================
   // SLIDE 3 — 60 FPS INTERACTIVE 7-SIEVE (OR 6-SIEVE) SHAKER SIMULATOR
@@ -5367,12 +5398,13 @@
     npllpi: {
       theme: "earth",
       tag: "ความเหนียวของดิน",
-      title: "LL, PI และ NP คืออะไร?",
+      title: "LL, PL, PI และ NP คืออะไร?",
       html: `
-        <div class="rp-body">เป็นค่าจากการทดสอบ Atterberg Limits (ใช้กับดินละเอียดที่ผ่าน #40):<br>
-        • <b>LL (Liquid Limit):</b> ปริมาณน้ำที่ดินเริ่มไหลเป็นของเหลว<br>
-        • <b>PI (Plasticity Index):</b> ช่วงความชื้นที่ดินยังปั้นได้ (LL − PL)<br>
-        • <b>NP (Non-Plastic):</b> <b>ดินไม่เหนียว ปั้นเป็นเส้นไม่ได้</b> เช่น ทรายสะอาด</div>
+        <div class="rp-body">ค่าจาก <b>Atterberg Limits</b> (ทดสอบกับดินละเอียดที่ผ่านตะแกรง #40):<br>
+        • <b>LL (Liquid Limit — พิกัดเหลว):</b> ความชื้นที่ดินเริ่มไหลคล้ายของเหลว<br>
+        • <b>PL (Plastic Limit — พิกัดพลาสติก):</b> ความชื้นต่ำสุดที่ปั้นเป็นเส้น Ø 3 มม. ได้ไม่แตก<br>
+        • <b>PI (Plasticity Index):</b> ช่วงความชื้นที่ดินแสดงความเหนียว (<b>PI = LL − PL</b>)<br>
+        • <b>NP (Non-Plastic):</b> ดินไม่เหนียว ปั้นเป็นเส้นไม่ได้ (เช่น ทรายสะอาด)</div>
       `
     },
     aline: {
@@ -5383,7 +5415,7 @@
         <div class="rp-body">เส้นแบ่งบนกราฟ Plasticity Chart: <b>PI = 0.73 × (LL − 20)</b><br>
         • จุดอยู่ <b>บน/เหนือเส้น A-line</b> → ดินเหนียว (อักษร <b>C</b> = Clay)<br>
         • จุดอยู่ <b>ใต้เส้น A-line</b> → ตะกอน (อักษร <b>M</b> = Silt)</div>
-        <div class="rp-ex"><b>ตัวอย่างเคส 3 (SM):</b> LL=28 → A-line = 0.73×8 = 5.8 • PI จริง=4 (&lt;5.8) → <b>M (ตะกอน)</b></div>
+        <div class="rp-ex"><b>ตัวอย่าง (SM):</b> LL=28 → A-line = 0.73×8 = 5.8 • PI จริง=4 (&lt;5.8) → <b>M (ตะกอน)</b></div>
       `
     },
     gi: {

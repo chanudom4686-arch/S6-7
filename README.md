@@ -4,7 +4,7 @@
 
 - **Lab 6:** Grain Size Analysis (Sieve Analysis, ASTM D6913)
 - **Lab 7:** Soil Classification (USCS ASTM D2487 & AASHTO ASTM D3282)
-- **Version:** v8.10 Interactive Web (Desktop 16:9 + Mobile Notes-Only Presenter Mode + 18-item Q&A bank)
+- **Version:** v8.12 Interactive Web (Desktop 16:9 + Mobile Notes-Only Presenter Mode + 18-item Q&A bank)
 
 Live GitHub Pages URL (after enabling Pages on branch main / root):
 https://chanudom4686-arch.github.io/S6-7/
